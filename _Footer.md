@@ -62,7 +62,7 @@ O sistema permite:
 
 ---
 
-## 🚀 Status
+## Status
 
 | Funcionalidade        | Status |
 |----------------------|--------|
