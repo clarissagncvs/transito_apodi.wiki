@@ -1,4 +1,4 @@
 # Sumário
 
-## home
-## Como rodar o projeto
+home
+Como rodar o projeto
