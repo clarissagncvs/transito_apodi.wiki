@@ -1,6 +1,6 @@
-## Sumário
+# Sumário
 
-### Como rodar o projeto
+## Como rodar o projeto
 1. Clonar o repositório
 2. Entrar na pasta
 3. Criar ambiente virtual
@@ -11,7 +11,7 @@
 
 ---
 
-### Organização com Branches
+## Organização com Branches
 
 1. Criar uma nova branch
 2. Fazer alterações
@@ -21,7 +21,7 @@
 
 ---
 
-### Configuração de Variáveis de Ambiente
+## Configuração de Variáveis de Ambiente
 
 1. Arquivo `.env`
 2. Como configurar
