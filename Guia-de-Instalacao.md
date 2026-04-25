@@ -1,25 +1,25 @@
 
 # Como executar o projeto
 
-### 1. Clonar o repositório
+## 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/clarissagncvs/transito_apodi
 ```
 
-### 2. Entrar na pasta
+## 2. Entrar na pasta
 
 ```bash
 cd transito_apodi
 ```
 
-### 3. Criar ambiente virtual
+## 3. Criar ambiente virtual
 
 ```bash
 python -m venv venv
 ```
 
-#### Em computadores do IF
+### Em computadores do IF
 
 ```bash
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -31,7 +31,7 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-### 4. Ativar o ambiente
+## 4. Ativar o ambiente
 
 **Windows**
 
@@ -45,7 +45,7 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 5. Instalar dependências
+## 5. Instalar dependências
 
 ```bash
 pip install -r requirements.txt
@@ -55,7 +55,7 @@ ou
 python -m pip install -r requirements.txt
 ```
 
-#### Em computadores do IF
+## Em computadores do IF
 
 ```bash
 pip install asgiref==3.7.2 astroid==3.3.8 black==26.3.1 click==8.3.3 colorama==0.4.6 dill==0.3.8 Django==5.0.6 django-cors-headers==4.3.1 django-debug-toolbar==4.4.6 djangorestframework==3.15.2 djangorestframework-simplejwt==5.3.1 isort==5.13.2 mccabe==0.7.0 mypy_extensions==1.1.0 packaging==26.1 pathspec==1.1.0 pillow==12.2.0 platformdirs==4.2.2 PyJWT==2.8.0 pylint==3.3.1 python-dotenv==1.0.1 pytokens==0.4.1 setuptools==82.0.1 sqlparse==0.4.4 tomlkit==0.12.5 tzdata==2024.1 wheel==0.47.0
@@ -66,7 +66,7 @@ python -m pip install asgiref==3.7.2 astroid==3.3.8 black==26.3.1 click==8.3.3 c
 ```
 
 
-### 6. Rodar migrações
+## 6. Rodar migrações
 
 ```bash
 python manage.py makemigrations
@@ -75,7 +75,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 7. Iniciar servidor
+## 7. Iniciar servidor
 
 ```bash
 python manage.py runserver
