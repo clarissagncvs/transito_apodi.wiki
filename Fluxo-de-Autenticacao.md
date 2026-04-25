@@ -1,79 +1,63 @@
-# Fluxo de Autenticação e Verificação
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Fluxo de Autenticação e Verificação</h1>
+<p>O sistema de autenticação foi desenvolvido para garantir que cada conta seja vinculada a um e-mail real e ativo, prevenindo o registro de perfis falsos e spam.</p>
+<hr>
+<h2>Fluxograma do Processo</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│   [1] Usuário preenche o formulário (Username, Email, Senha)    │
+│                            │                                    │
+│                            ▼                                    │
+│   [2] UsuarioService cria conta com is_active = False           │
+│                            │                                    │
+│                            ▼                                    │
+│   [3] Sistema gera código de 6 dígitos + timestamp (10 min)     │
+│                            │                                    │
+│                            ▼                                    │
+│   [4] E-mail transacional em HTML é disparado via SMTP          │
+│                            │                                    │
+│                            ▼                                    │
+│   [5] ID do usuário salvo na request.session (sem login)        │
+│                            │                                    │
+│                            ▼                                    │
+│   [6] Usuário insere o código na página de validação            │
+│                            │                                    │
+│               ┌────────────┴────────────┐                       │
+│               ▼                         ▼                       │
+│          Correto                 Expirado / Errado              │
+│    is_active = True             Solicita novo envio             │
+│    Código deletado              Código invalidado               │
+│    Redireciona ao login                                         │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2>Detalhes Técnicos</h2>
+<h3>Model de Usuário</h3>
+<p>O <code>AbstractUser</code> do Django foi estendido com os seguintes campos:</p>
 
-O sistema de autenticação foi desenvolvido para garantir que cada conta seja vinculada a um e-mail real e ativo, prevenindo o registro de perfis falsos (spam).
+Campo | Tipo | Descrição
+-- | -- | --
+codigo_verificacao | CharField | Armazena o código temporário gerado
+codigo_expira_em | DateTimeField | Controla o prazo de expiração do código
+tipo | CharField (choices) | Define o perfil: CIDADAO ou AGENTE
 
-## Fluxograma do Processo
-Abaixo, descrevemos o passo a passo lógico do sistema:
 
-### 1. Registro: 
-
-O usuário preenche o formulário (Username, Email, Senha).
-
-### 2. Criação Inativa: 
-
-O UsuarioService cria o objeto no banco de dados com a flag is_active=False.
-
-### 3. Geração de Token:
-
-Um código numérico aleatório de 6 dígitos é gerado e salvo no perfil do usuário, com um timestamp de expiração (10 minutos).
-
-### 4. Envio de E-mail:
-
- O sistema dispara um e-mail transacional em HTML contendo o código.
-
-### 5. Sessão Temporária: 
-
-O ID do usuário é armazenado na request.session para identificá-lo na próxima tela sem que ele esteja logado.
-
-### 6. Verificação: 
-
-O usuário insere o código recebido na página de validação.
-
-### 7. Ativação: 
-
-Se o código estiver correto e dentro do prazo, a flag is_active torna-se True e o código é deletado do banco.
-
----
-
-## Detalhes Técnicos
-### 1. O Modelo de Usuário
-Estendemos o AbstractUser do Django para incluir campos necessários à verificação:
-
-codigo_verificacao: Armazena o hash ou o código temporário.
-
-codigo_expira_em: Campo DateTimeField para controle de tempo.
-
-tipo: Define se o usuário é CIDADAO ou AGENTE.
-
-### 2. Segurança no Envio (SMTP)
-Utilizamos o protocolo SMTP com TLS para garantir que a comunicação entre o servidor Django e o provedor de e-mail (Gmail/Outlook) seja criptografada.
-
----
-
-## Regras de Negócio
-### Expiração: 
-
-O código perde a validade após 10 minutos. Se o usuário tentar validar após esse tempo, o sistema solicita um novo envio.
-
-### Acesso Negado: 
-
-Usuários com is_active=False não conseguem realizar login no sistema, mesmo que a senha esteja correta.
-
-### Persistência: 
-O código de verificação é deletado após o uso bem-sucedido para evitar reutilização.
-
----
-
-## Como testar o fluxo?
-
-Para desenvolvedores que desejam testar a lógica sem configurar um e-mail real:
-
-Altere o EMAIL_BACKEND para
-```bash
-#settings.py
+<hr>
+<h2>Como testar sem configurar e-mail</h2>
+<p>Para desenvolvedores que desejam testar a lógica localmente sem precisar de um servidor SMTP real, basta substituir o backend no <code>settings.py</code>:</p>
+<pre><code class="language-python"># settings.py — apenas para desenvolvimento local
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-```
-
-Realize o cadastro.
-
-O código e o HTML aparecerão diretamente no terminal do VS Code.
+</code></pre>
+<p>Com essa configuração:</p>
+<ol>
+<li>Realize o cadastro normalmente pelo formulário</li>
+<li>O código de verificação e o HTML do e-mail aparecerão <strong>diretamente no terminal</strong> do VS Code</li>
+<li>Copie o código exibido e insira na página de validação</li>
+</ol>
+<blockquote>
+<p>Lembre-se de reverter para <code>smtp.EmailBackend</code> antes de subir qualquer PR para a branch <code>main</code>.</p>
+</blockquote></body></html><!--EndFragment-->
+</body>
+</html>
