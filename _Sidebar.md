@@ -1,6 +1,6 @@
 # Sumário
 
-home
+[Home](https://github.com/clarissagncvs/transito_apodi/wiki/Home)
 
 [Guia de Instalação](https://github.com/clarissagncvs/transito_apodi/wiki/Guia-de-Instalacao)
 
