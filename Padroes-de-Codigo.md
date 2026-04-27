@@ -119,3 +119,80 @@ flake8 apps/
 ```
 
 Se o comando não retornar nada, o código está dentro dos padrões. 
+
+---
+# Testes Automatizados (Pytest)
+-----------------------------
+
+Para garantir que cada funcionalidade do projeto funcione conforme o esperado e para evitar que novos códigos quebrem recursos antigos (regressão), utilizamos o **[Pytest](https://docs.pytest.org/)** integrado ao ecossistema Django via **pytest-django**.
+
+* * *
+
+### O que são Testes Unitários?
+
+São testes que verificam a menor unidade de código possível de forma isolada (geralmente uma função, um método de um model ou uma lógica de cálculo). No Django, focamos em testar:
+
+*   **Models:** Se as validações e métodos de classe funcionam.
+    
+*   **Views:** Se as páginas retornam o status correto (200, 404, 302).
+    
+*   **Forms:** Se os dados de entrada são validados corretamente.
+    
+
+* * *
+
+### Como rodar os testes
+
+Você pode rodar todos os testes do projeto ou focar em um app específico:
+
+Bash
+
+    # Rodar todos os testes do projeto
+    pytest
+    
+    ## Rodar testes de um app específico
+    pytest apps/usuarios/
+    
+    ## Rodar apenas um arquivo de teste
+    pytest apps/ocorrencias/tests/test_models.py
+    
+    ## Rodar e ver quais testes falharam (detalhado)
+    pytest -v
+
+* * *
+
+### Estrutura de um Teste
+
+Os testes devem ser criados dentro de pastas `tests/` em cada app, com arquivos começando com o prefixo `test_`.
+
+Python
+
+    # Exemplo em apps/vias/tests/test_models.py
+    import pytest
+    from apps.vias.models import Via
+    
+    @pytest.mark.django_db
+    def test_criacao_via_sucesso():
+        """Verifica se uma via é instanciada corretamente no banco"""
+        via = Via.objects.create(nome="Rua Principal", limite_velocidade=40)
+        assert via.nome == "Rua Principal"
+        assert str(via) == "Rua Principal"
+
+* * *
+
+### Principais Marcadores e Ferramentas
+
+Recurso | Descrição -- | -- @pytest.mark.django\_db | Permite que o teste acesse o banco de dados (o pytest cria um banco temporário). fixtures | Funções que preparam dados para os testes (ex: criar um usuário padrão). client | Um "navegador virtual" para testar se as páginas (Views) estão funcionando. assert | A instrução que verifica se o resultado é o esperado (ex: assert soma == 10).
+
+* * *
+
+### Por que meu teste falhou?
+
+Se o Pytest retornar um erro (como o `AssertionError` que vimos anteriormente), verifique:
+
+1.  **Status Code:** Se você esperava `200` mas recebeu `302`, a página pode estar exigindo login.
+    
+2.  **Dados Ausentes:** Se o teste depende de um objeto que não foi criado na `fixture`.
+    
+3.  **Lógica de Negócio:** Se o código real mudou, o teste também precisa ser atualizado.
+    
