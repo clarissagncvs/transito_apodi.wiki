@@ -38,6 +38,12 @@ O sistema permite:
     <img src="https://img.shields.io/badge/Flake8-Code%20Quality-4B8BBE?style=for-the-badge&logo=python&logoColor=white" alt="Flake8">
   </a>
 
+<!---pytest--->
+  <a href="https://docs.pytest.org/" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest">
+  </a>
+
+
   <!-- SMTP Gmail -->
   <a href="https://support.google.com/mail/answer/7126229" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/SMTP-Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="SMTP Gmail">
