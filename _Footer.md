@@ -75,8 +75,9 @@ O sistema permite:
 | Cadastro             | ✅ |
 | Envio de e-mail      | ✅ |
 | Validação de código  | ✅ |
-| Mapa                 | 🚧 |
-| Painel do agente     | ⏳ |
+| Mapa                 | ✅ |
+| Painel do agente     | ✅ |
+| Painel do admin     | ✅ |
 
 ---
 
