@@ -58,12 +58,12 @@ python -m pip install -r requirements.txt
 ## Em computadores do IF
 
 ```bash
-pip install ﻿asgiref==3.7.2 astroid==3.3.8 autopep8==2.3.2 black==26.3.1 click==8.3.3 colorama==0.4.6 dill==0.3.8 Django==5.0.6 django-cors-headers==4.3.1 django-debug-toolbar==4.4.6 djangorestframework==3.15.2 djangorestframework-simplejwt==5.3.1 flake8==7.3.0 iniconfig==2.3.0 isort==5.13.2 mccabe==0.7.0 mypy_extensions==1.1.0 packaging==26.1 pathspec==1.1.0 pillow==12.2.0 platformdirs==4.2.2 pluggy==1.6.0 pycodestyle==2.14.0 pyflakes==3.4.0 Pygments==2.20.0 PyJWT==2.8.0 pylint==3.3.1 pytest==9.0.3 pytest-django==4.12.0 pytest-mock==3.15.1 python-dotenv==1.0.1 pytokens==0.4.1 setuptools==82.0.1 sqlparse==0.4.4 tomlkit==0.12.5 tzdata==2024.1
+pip install ﻿asgiref==3.7.2 astroid==3.3.8 autopep8==2.3.2 black==26.3.1 click==8.3.3 colorama==0.4.6 dill==0.3.8 dj-database-url==3.1.2 Django==5.0.6 django-cors-headers==4.3.1 django-debug-toolbar==4.4.6 django-ratelimit==4.1.0 djangorestframework==3.15.2 djangorestframework-simplejwt==5.3.1 flake8==7.3.0 gunicorn==25.3.0 iniconfig==2.3.0 isort==5.13.2 mccabe==0.7.0 mypy_extensions==1.1.0 packaging==26.1 pathspec==1.1.0 pillow==12.2.0 platformdirs==4.2.2 pluggy==1.6.0 pycodestyle==2.14.0 pyflakes==3.4.0 Pygments==2.20.0 PyJWT==2.8.0 pylint==3.3.1 pytest==9.0.3 pytest-django==4.12.0 pytest-mock==3.15.1 python-dotenv==1.0.1 pytokens==0.4.1 setuptools==82.0.1 sqlparse==0.4.4 tomlkit==0.12.5 tzdata==2024.1 wheel==0.47.0 whitenoise==6.12.0
 ```
 ou
 
 ```bash
-python -m pip install ﻿asgiref==3.7.2 astroid==3.3.8 autopep8==2.3.2 black==26.3.1 click==8.3.3 colorama==0.4.6 dill==0.3.8 Django==5.0.6 django-cors-headers==4.3.1 django-debug-toolbar==4.4.6 djangorestframework==3.15.2 djangorestframework-simplejwt==5.3.1 flake8==7.3.0 iniconfig==2.3.0 isort==5.13.2 mccabe==0.7.0 mypy_extensions==1.1.0 packaging==26.1 pathspec==1.1.0 pillow==12.2.0 platformdirs==4.2.2 pluggy==1.6.0 pycodestyle==2.14.0 pyflakes==3.4.0 Pygments==2.20.0 PyJWT==2.8.0 pylint==3.3.1 pytest==9.0.3 pytest-django==4.12.0 pytest-mock==3.15.1 python-dotenv==1.0.1 pytokens==0.4.1 setuptools==82.0.1 sqlparse==0.4.4 tomlkit==0.12.5 tzdata==2024.1
+python -m pip asgiref==3.7.2 astroid==3.3.8 autopep8==2.3.2 black==26.3.1 click==8.3.3 colorama==0.4.6 dill==0.3.8 dj-database-url==3.1.2 Django==5.0.6 django-cors-headers==4.3.1 django-debug-toolbar==4.4.6 django-ratelimit==4.1.0 djangorestframework==3.15.2 djangorestframework-simplejwt==5.3.1 flake8==7.3.0 gunicorn==25.3.0 iniconfig==2.3.0 isort==5.13.2 mccabe==0.7.0 mypy_extensions==1.1.0 packaging==26.1 pathspec==1.1.0 pillow==12.2.0 platformdirs==4.2.2 pluggy==1.6.0 pycodestyle==2.14.0 pyflakes==3.4.0 Pygments==2.20.0 PyJWT==2.8.0 pylint==3.3.1 pytest==9.0.3 pytest-django==4.12.0 pytest-mock==3.15.1 python-dotenv==1.0.1 pytokens==0.4.1 setuptools==82.0.1 sqlparse==0.4.4 tomlkit==0.12.5 tzdata==2024.1 wheel==0.47.0 whitenoise==6.12.0
 ```
 
 ## 6. Rodar migrações
